@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>בודקים החזר מס עם AI – הפרומפט + מדריך מא׳ ועד ת׳</title>
-<meta name="description" content="הפרומפט שבודק לכם החזרי מס לשנים 2020–2025 עם Claude, ומדריך צעד־אחר־צעד למתחילים: מה מתקינים, איך מתחברים, מה בודקים ואיך מגישים בעצמכם ובחינם.">
+<meta name="description" content="הפרומפט שבודק לכם החזרי מס לשנים 2020–2025 עם Claude, ומדריך צעד־אחר־צעד למתחילים: מה מתקינים, איך מתחברים, מה בודקים ואיך מגישים, בחינם.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="בודקים החזר מס עם AI – הפרומפט + מדריך מא׳ ועד ת׳">
@@ -128,6 +128,10 @@
   .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .links a{font-size:15px;font-weight:500;text-decoration:none;background:var(--green-soft);color:var(--green-d);border-radius:10px;padding:6px 12px}
   .links a:hover{background:#d2efe2}
+  .say{background:#f4faf7;border:1px solid #cfe9dc;border-radius:14px;margin:12px 0;overflow:hidden}
+  .say-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:var(--green-soft);font-weight:700;font-size:15px;color:var(--green-d)}
+  .say p{margin:0;padding:12px 14px;font-size:16px}
+  .copy-sm{padding:6px 12px;font-size:14px}
   .qa{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:8px}
   .qa div{background:#f7f5ef;border-radius:10px;padding:8px 12px;font-size:15px}
   kbd{font-family:inherit;background:#f1eee6;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:.92em;direction:ltr;unicode-bidi:embed}
@@ -209,7 +213,7 @@
     </div>
     <div class="stats">
       <div class="stat"><div class="n">6 שנים</div><div class="t">נבדקות: 2020 עד 2025</div></div>
-      <div class="stat"><div class="n">0 ₪</div><div class="t">עמלה. מגישים בעצמכם, באתר רשות המסים</div></div>
+      <div class="stat"><div class="n">0 ₪</div><div class="t">עמלה. ההגשה לרשות המסים חינם</div></div>
       <div class="stat"><div class="n">כשעה</div><div class="t">בערך, כולל ההתחברויות לאתרים</div></div>
     </div>
   </div>
@@ -398,10 +402,15 @@
         <div class="badge">י</div>
         <div class="step-card">
           <span class="time">10 דקות לשנה</span>
-          <h3>מגישים בעצמכם, רק על שנים עם החזר</h3>
-          <p>הפרומפט מוגדר כך שקלוד <b>לא שולח שום דבר</b>. את ההגשה עושים אתם: באזור האישי באתר רשות המסים ממלאים בקשה להחזר מס (טופס 135). כל שנה היא בקשה נפרדת. ההגשה חינם.</p>
+          <h3>מגישים: קלוד יכול להגיש במקומכם</h3>
+          <p>בזמן האיסוף קלוד לא שולח שום דבר. אם בדקתם את הטבלה, יש החזר ואין חובות, פשוט תגידו לו להגיש. <b>הוא יודע איך לעשות את זה בעזרת הסקילים:</b> ממלא באתר רשות המסים בקשה להחזר מס (טופס 135) לכל שנה בנפרד. אתם רק מתחברים כשהוא מבקש.</p>
+          <div class="say">
+            <div class="say-head"><span>💬 מה לכתוב לו</span><button class="copy copy-sm" data-copy="submitText" data-toast="ההודעה הועתקה ✓ מדביקים אצל קלוד">📋 העתקה</button></div>
+            <p id="submitText">הכול תקין. תגיש במקומי בקשה להחזר מס לכל שנה שיש בה החזר, ורק להן. לפני כל שליחה תראה לי מה מילאת ותחכה לאישור שלי.</p>
+          </div>
+          <div class="warn">🚫 רק על שנים עם החזר. על שנה שיוצא בה <b>חוב</b> לא מגישים: בקשה כזו עלולה לגרום לכם לשלם. לא בטוחים? שאלו יועץ מס.</div>
+          <div class="tip">💡 מעדיפים להגיש לבד? באזור האישי באתר רשות המסים ממלאים טופס 135 לכל שנה. ההגשה חינם.</div>
           <div class="links"><a href="https://www.gov.il/he/service/itc135" target="_blank" rel="noopener">📝 בקשה להחזר מס (טופס 135) באתר רשות המסים</a><a href="https://www.gov.il/he/service/simulator-employee" target="_blank" rel="noopener">🧮 הסימולטור הרשמי</a></div>
-          <div class="warn">🚫 על שנה שיוצא בה <b>חוב</b>, בדרך כלל לא מגישים. בקשה כזו עלולה לגרום לכם לשלם. לא בטוחים? שאלו יועץ מס.</div>
         </div>
       </li>
 
@@ -437,7 +446,7 @@
         <ul>
           <li><span class="ic">✕</span><span>לא להדביק סיסמאות, קודים או מספרי כרטיס בצ׳אט</span></li>
           <li><span class="ic">✕</span><span>לא להגיש על שנה שיוצא בה חוב</span></li>
-          <li><span class="ic">✕</span><span>לא לאשר לקלוד לשלוח או לשנות משהו באתרים</span></li>
+          <li><span class="ic">✕</span><span>לא לתת לו להגיש לפני שבדקתם את הטבלה ועניתם על השאלות הפתוחות</span></li>
           <li><span class="ic">✕</span><span>לא לשלם עמלה של עשרות אחוזים לחברות החזרים על משהו שאפשר לעשות לבד</span></li>
           <li><span class="ic">✕</span><span>לא להתייחס לתוצאה כאל ייעוץ מס. במקרה מסובך, יועץ מס</span></li>
         </ul>
@@ -454,7 +463,7 @@
       <p class="sub">שאלה מצוינת, והרבה שאלו אותה בתגובות. ככה הפרומפט שומר עליכם, ומה שווה לדעת לפני שמתחילים:</p>
       <div class="pgrid">
         <div class="pitem"><b>🔑 סיסמאות נשארות אצלכם</b><p>הפרומפט אומר לו במפורש: סיסמאות וקודים מקלידים רק אתם, בחלון של האתר.</p></div>
-        <div class="pitem"><b>👀 רק לצפות ולהוריד</b><p>אין לו אישור לשנות או לשלוח משהו באתרים. ההגשה עצמה היא שלכם.</p></div>
+        <div class="pitem"><b>👀 שולח רק באישור שלכם</b><p>בזמן האיסוף הוא רק צופה ומוריד. שום בקשה לא נשלחת עד שאתם אומרים לו במפורש להגיש.</p></div>
         <div class="pitem"><b>📁 הכול בתיקייה אחת</b><p>המסמכים נשמרים במחשב שלכם, בתיקייה שבחרתם. אפשר למחוק אותה בסוף.</p></div>
         <div class="pitem"><b>🛑 עוצרים מתי שרוצים</b><p>אפשר לעצור את קלוד בכל רגע, או פשוט לא להתחבר לאתר מסוים.</p></div>
         <div class="pitem"><b>☁️ המידע עובר דרך שירות ה-AI</b><p>מה שקלוד קורא נשלח לעיבוד אצל החברה שמפעילה אותו. בהגדרות הפרטיות בחשבון אפשר לבחור אם השיחות ישמשו לשיפור המודלים.</p></div>
@@ -542,7 +551,9 @@
     }
     document.querySelectorAll('[data-copy]').forEach(function(btn){
       btn.addEventListener('click', function(){
-        var text = src.innerText.trim();
+        var id = btn.getAttribute('data-copy');
+        var text = (id ? document.getElementById(id) : src).innerText.trim();
+        toast.textContent = btn.getAttribute('data-toast') || 'הפרומפט הועתק ✓ עכשיו מדביקים אצל קלוד';
         var done = function(){
           showToast();
           if (btn.classList.contains('copy')) {
